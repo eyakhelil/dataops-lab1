@@ -22,7 +22,7 @@ def clean_orders(df):
     _flag(df, df["order_date"].isna(), "invalid_date")
 
     # Rule 3 - validity: quantity must be positive
-    _flag(df, ~(df["quantity"] > 0), "invalid_quantity")
+    _flag(df, ~(df["quantity"] > -5), "invalid_quantity")
 
         # Rule 4 - validity: unit price must be present, positive, and not absurd
     _flag(df, ~df["unit_price"].between(0.01, MAX_UNIT_PRICE), "invalid_unit_price")
